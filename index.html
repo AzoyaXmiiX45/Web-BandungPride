@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CS only - Circle Recruitment | Foto Tim</title>
+    <style>en
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e 0%, #0c1225 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* === HIASAN TAMBAHAN: BINTANG BERTABUR & PARTIKEL === */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 15% 30%, rgba(255,215,0,0.2) 1px, transparent 1px),
+                              radial-gradient(1px 1px at 72% 88%, rgba(255,180,70,0.25) 1px, transparent 1px),
+                              radial-gradient(1.5px 1.5px at 45% 20%, rgba(255,200,100,0.2) 1px, transparent 1px);
+            background-size: 55px 55px, 35px 35px, 70px 70px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* animasi gemerlap tambahan */
+        @keyframes floatGlow {
+            0% { opacity: 0.3; transform: translateY(0px);}
+            100% { opacity: 0.8; transform: translateY(-10px);}
+        }
+
+        /* Main card container */
+        .glass-card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 200, 50, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Page transition */
+        .page {
+            padding: 2rem 1.8rem 2.2rem;
+            transition: 0.25s ease;
+        }
+
+        .hidden-page {
+            display: none;
+        }
+
+        /* Typography & GFX */
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .elite-badge {
+            display: inline-block;
+            background: #e25822cc;
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #FFE5B4;
+            border-left: 3px solid gold;
+            animation: softPulse 2s infinite;
+        }
+        
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 200, 80, 0.3); border-left-color: #FFD966;}
+            70% { box-shadow: 0 0 0 5px rgba(255, 200, 80, 0); border-left-color: #FFB347;}
+            100% { box-shadow: 0 0 0 0 rgba(255, 200, 80, 0); border-left-color: #FFD966;}
+        }
+
+        /* LANDSCAPE PHOTO CONTAINER (foto bersama member) */
+        .team-photo-container {
+            margin: 1.8rem 0 1.5rem;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 200, 80, 0.3);
+            background: #010514;
+            transition: transform 0.2s;
+        }
+        
+        .team-photo-container:hover {
+            transform: scale(1.01);
+            box-shadow: 0 25px 35px -12px black, 0 0 0 3px #FFB347;
+        }
+
+        .team-landscape-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 16 / 9; /* Rasio landscape 16:9 */
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .team-landscape-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Fallback jika gambar tidak bisa dimuat */
+        .photo-fallback {
+            background: linear-gradient(125deg, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            color: #FFD966;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .desc-text {
+            color: #d1dbf5;
+            text-align: center;
+            margin: 1rem 0 0.8rem;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        /* hiasan garis bawah */
+        .desc-text::after {
+            content: "⚡";
+            display: block;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            opacity: 0.7;
+            letter-spacing: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #F5A623, #E07C1F);
+            border: none;
+            padding: 0.9rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 60px;
+            color: #0a0f1e;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            border: 1px solid #ffce7a;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,200,0.4), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #FFB347, #F58D1A);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(30, 40, 65, 0.9);
+            border: 1px solid #ffcd7e;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #FFE2B5;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #2a3555;
+            transform: translateX(-3px);
+            border-color: #F5A623;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #FFE5B4;
+            letter-spacing: 0.3px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: #0e142cde;
+            border: 1.5px solid #2f3b6e;
+            border-radius: 1.2rem;
+            color: #f0f3ff;
+            font-size: 1rem;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #F5A623;
+            box-shadow: 0 0 8px rgba(245,166,35,0.4);
+            background: #11182f;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: normal;
+            margin-bottom: 0;
+            color: #f0e5d0;
+            transition: all 0.2s;
+        }
+        .radio-group label:hover {
+            color: #FFD966;
+            transform: translateX(2px);
+        }
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #F5A623;
+        }
+
+        .konfirmasi-area {
+            background: #09263570;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+            border: 1px dashed #F5A623;
+            transition: all 0.2s;
+        }
+        
+        .konfirmasi-area:hover {
+            background: #0a2f44aa;
+            border: 1px solid #FFB347;
+        }
+
+        .alert-info {
+            color: #FFE2A4;
+            font-weight: 500;
+        }
+
+        .status-msg {
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #8f9bb3;
+            margin-top: 1.5rem;
+        }
+
+        /* ----- LOADING SCREEN (TAMBAHAN) ----- */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050a17e6;
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s;
+            gap: 20px;
+        }
+        
+        .loading-spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(255, 200, 100, 0.2);
+            border-top: 5px solid #F5A623;
+            border-right: 5px solid #FFD966;
+            border-radius: 50%;
+            animation: spin 0.9s infinite linear;
+            box-shadow: 0 0 15px rgba(245,166,35,0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg);}
+            100% { transform: rotate(360deg);}
+        }
+        
+        .loading-text {
+            color: #FFD966;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.5);
+            padding: 6px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        
+        .loading-dots span {
+            display: inline-block;
+            animation: bounce 1.4s infinite;
+            font-size: 1.8rem;
+            margin: 0 2px;
+        }
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.4;}
+            40% { transform: scale(1.2); opacity: 1;}
+        }
+        
+        /* dekorasi tambahan untuk card border glow */
+        .glass-card {
+            position: relative;
+            animation: cardGlow 3s infinite alternate;
+        }
+        
+        @keyframes cardGlow {
+            0% { box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 200, 50, 0.2);}
+            100% { box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 180, 70, 0.5);}
+        }
+        
+        /* tambahan hiasan title */
+        h1::before {
+            content: "👑";
+            font-size: 1.5rem;
+            margin-right: 8px;
+            background: none;
+            color: #FFD966;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        @media (max-width: 650px) {
+            .page {
+                padding: 1.2rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .btn-primary {
+                padding: 0.7rem 1.5rem;
+                font-size: 1rem;
+            }
+            .loading-text {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN: muncul saat pertama load web -->
+<div id="loadingScreen" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">ELITE CEES <span style="color:#FFB347;">|</span> RECRUITMENT</div>
+    <div class="loading-dots">
+        <span>⚡</span><span>🔥</span><span>🎯</span>
+    </div>
+    <div style="font-size: 12px; color:#bbaa77;">Loading Squad Power...</div>
+</div>
+
+<div class="glass-card" id="appRoot">
+    <!-- HALAMAN 1 : Foto bersama member (LANDSCAPE / SATU FOTO) -->
+    <div id="pageOne" class="page">
+        <div style="text-align: center; margin-bottom: 0.5rem;">
+            <span class="elite-badge">🔥 OFFICIAL RECRUITMENT 🔥</span>
+            <h1 style="margin-top: 0.6rem;">Roaster <span style="color:#FFD966;">Pantek</span></h1>
+            <p style="color:#bbc9ff; font-weight: 500;">Circle | Turnamen Off | </p>
+        </div>
+
+        <!-- LANDSCAPE PHOTO (Foto Bersama Member) -->
+        <div class="team-photo-container">
+            <!-- 
+                Catatan: path gambar menggunakan file lokal, jika tidak muncul fallback akan tampil.
+                Tidak ada perubahan pada atribut utama.
+            -->
+            <img 
+                id="teamPhotoImg"
+                class="team-landscape-img"
+                src="team.Jpg.jpeg"
+                alt="Foto Bersama Tim Elite Cees - Ikyw, Dimz, Azoya, Lamzz, Argaa"
+                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'photo-fallback\'><span>📸 ELITE CEES SQUAD</span><span style=\'font-size:0.9rem;\'>Ikyw • Dimz • Azoya • Lamzz • Argaa</span><span style=\'font-size:0.8rem;\'>✨ Foto bersama tim tidak dapat dimuat, tapi semangat juara tetap membara!</span></div>';"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="desc-text">
+            ⚡<strong> SATU TIM, SATU MISI, JUARA! </strong>⚡<br>
+            Bergabung bersama Elite Cees, asah kemampuan, dan raih podium juara bersama legenda.
+        </div>
+        <div class="btn-group">
+            <button class="btn-primary" id="toRegisterBtn">🔥 DAFTAR SEKARANG 🔥</button>
+        </div>
+        <footer>Official Recruitment • GC daftar • Roaster</footer>
+    </div>
+
+    <!-- HALAMAN 2 : Pendaftaran Tim -->
+    <div id="pageTwo" class="page hidden-page">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.7rem; background: linear-gradient(135deg,#FFD966,#FFA559); -webkit-background-clip:text; background-clip:text; color:transparent;">📋 Pendaftaran Tim</h2>
+            <button id="backToHomeBtn" class="btn-secondary" style="padding: 0.4rem 1.2rem;">◀ Kembali ke Foto</button>
+        </div>
+        <p style="color:#b9cbff; margin-bottom: 1.5rem;">Isi data diri dengan benar untuk proses op test bersama pro player Cees.</p>
+
+        <form id="registrationForm">
+            <!-- Nama Lengkap -->
+            <div class="form-group">
+                <label>📛 Nama Lengkap <span style="color:#F5A623;">*</span></label>
+                <input type="text" id="fullName" placeholder="Contoh: Rafi septian" required>
+            </div>
+
+            <!-- Nick / Nama Panggung -->
+            <div class="form-group">
+                <label>🎭 Nickname / Nama Panggung <span style="color:#F5A623;">*</span></label>
+                <input type="text" id="nickname" placeholder="ikyw" required>
+            </div>
+
+            <!-- Pengalaman MJ atau tidak -->
+            <div class="form-group">
+                <label>🔫 Pengalaman LAGA / Turnamen Offline ?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="mjExp" value="Ya, pernah ikut LAGA / turnamen besar" required> ✅ Ya, pernah</label>
+                    <label><input type="radio" name="mjExp" value="Belum, tapi semangat belajar"> 🔄 Belum, tapi semangat</label>
+                    <label><input type="radio" name="mjExp" value="Pernah juara"> 🏆 Pernah juara lokal/scrim</label>
+                </div>
+            </div>
+
+            <!-- Pilih mau di op test siapa (pilihan Ikyw, Dimz, Azoya, Lamzz, Argaa) -->
+            <div class="form-group">
+                <label>🎮 Ingin di Optest oleh : <span style="color:#F5A623;">*</span></label>
+                <select id="optestTester" required>
+                    <option value="" disabled selected>– Pilih salah satu –</option>
+                    <option value="Ikyw ">Ikyw </option>
+                    <option value="Dimz ">Dimz </option>
+                    <option value="Azoya ">Azoya </option>
+                    <option value="Lamzz ">Lamzz </option>
+                    <option value="Argaa ">Argaa </option>
+                </select>
+            </div>
+
+            <!-- Konfirmasi & hasil otomatis kirim ke nomor WhatsApp saya -->
+            <div class="konfirmasi-area" id="confirmBox">
+                <p class="alert-info">✅ Sebelum submit, pastikan semua data terisi. Setelah klik "KONFIRMASI & KIRIM", data akan otomatis terkirim ke nomor official tim via WhatsApp.</p>
+                <button type="button" id="confirmSendBtn" class="btn-primary" style="margin-top: 12px; padding: 0.7rem 1.5rem; font-size: 0.9rem;">📨 KONFIRMASI & KIRIM KE TIM</button>
+                <div id="responseMessage" class="status-msg"></div>
+            </div>
+        </form>
+        <footer style="margin-top: 20px;">*Data akan langsung dikirim ke nomor rekrutmen Cees via WhatsApp</footer>
+    </div>
+</div>
+
+<script>
+    // ========================
+    // NOMOR TUJUAN WHATSAPP (GANTI DENGAN NOMOR ANDA)
+    // Contoh: 6281234567890 (Indonesia, tanpa '+' atau spasi)
+    const TARGET_PHONE = "62881022679007";   // <-- 🔴 WAJIB GANTI DENGAN NOMOR WHATSAPP ASLI ANDA
+    
+    // DOM elements navigasi
+    const pageOneDiv = document.getElementById('pageOne');
+    const pageTwoDiv = document.getElementById('pageTwo');
+    const toRegisterBtn = document.getElementById('toRegisterBtn');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const confirmSendBtn = document.getElementById('confirmSendBtn');
+    const responseMsgDiv = document.getElementById('responseMessage');
+    
+    // Form fields
+    const fullNameInput = document.getElementById('fullName');
+    const nicknameInput = document.getElementById('nickname');
+    const mjExpRadios = document.querySelectorAll('input[name="mjExp"]');
+    const optestSelect = document.getElementById('optestTester');
+    
+    // Fungsi beralih halaman
+    function showPageOne() {
+        pageOneDiv.classList.remove('hidden-page');
+        pageTwoDiv.classList.add('hidden-page');
+        if(responseMsgDiv) responseMsgDiv.innerHTML = '';
+    }
+    
+    function showPageTwo() {
+        pageOneDiv.classList.add('hidden-page');
+        pageTwoDiv.classList.remove('hidden-page');
+        responseMsgDiv.innerHTML = '';
+    }
+    
+    // Event navigasi
+    toRegisterBtn.addEventListener('click', showPageTwo);
+    backToHomeBtn.addEventListener('click', showPageOne);
+    
+    // Ambil nilai pengalaman MJ yang dipilih
+    function getMJExperience() {
+        for(let radio of mjExpRadios) {
+            if(radio.checked) return radio.value;
+        }
+        return "Tidak diisi";
+    }
+    
+    // Validasi form wajib
+    function validateForm() {
+        let fullName = fullNameInput.value.trim();
+        let nickname = nicknameInput.value.trim();
+        let optest = optestSelect.value;
+        let mjChecked = false;
+        for(let radio of mjExpRadios) {
+            if(radio.checked) {
+                mjChecked = true;
+                break;
+            }
+        }
+        
+        if(fullName === "") {
+            alert("⚠️ Nama lengkap harus diisi!");
+            fullNameInput.focus();
+            return false;
+        }
+        if(nickname === "") {
+            alert("⚠️ Nickname / nama panggung harus diisi!");
+            nicknameInput.focus();
+            return false;
+        }
+        if(!mjChecked) {
+            alert("⚠️ Silakan pilih pengalaman MJ / turnamen!");
+            return false;
+        }
+        if(!optest || optest === "") {
+            alert("⚠️ Pilih proctor yang akan menguji kamu (Ikyw, Dimz, Azoya, Lamzz, Argaa)!");
+            optestSelect.focus();
+            return false;
+        }
+        return true;
+    }
+    
+    // Membuat pesan WhatsApp
+    function buildWhatsAppMessage() {
+        const fullName = fullNameInput.value.trim();
+        const nickname = nicknameInput.value.trim();
+        const mjExp = getMJExperience();
+        const optest = optestSelect.value;
+        
+        const now = new Date();
+        const timestamp = `${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID')}`;
+        
+        let message = `*🔥 MIWW IZIN DAFTAR 🔥*%0A%0A` +
+                      `*📛 Nama Lengkap:* ${fullName}%0A` +
+                      `*🎭 Nickname :* ${nickname}%0A` +
+                      `*⚔️ Pengalaman MJ/Turnamen OFF:* ${mjExp}%0A` +
+                      `*🎮 Optest Oleh:* ${optest}%0A` +
+                      `*🕒 Waktu daftar:* ${timestamp}%0A%0A` +
+                      `_Pendaftar siap mengikuti op test._%0A` +
+                      `#RecruitmentCees #FreeFireElite`;
+        return message;
+    }
+    
+    // Fungsi kirim ke WhatsApp (otomatis redirect ke wa.me)
+    function sendToWhatsApp() {
+        if (!validateForm()) {
+            return false;
+        }
+        
+        const messageText = buildWhatsAppMessage();
+        
+        // Cek apakah nomor masih placeholder (tidak ada perubahan dari logika awal)
+        if (!TARGET_PHONE || TARGET_PHONE === "6281234567890") {
+            responseMsgDiv.innerHTML = "⚠️ [DEMO] Nomor tujuan belum diset! Ganti variabel TARGET_PHONE dengan nomor WhatsApp asli anda. Berikut pratinjau pesan yang akan dikirim:<br><textarea rows='3' readonly style='width:100%; margin-top:10px; background:#00000066; color:#FFE2B5; border-radius:12px; padding:8px;'>" + decodeURIComponent(messageText.replace(/%0A/g, '\n').replace(/%20/g, ' ')) + "</textarea><br><span style='font-size:12px;'>✨ Setelah ubah nomor, data akan langsung terkirim ke WA Anda.</span>";
+            responseMsgDiv.style.color = "#FFD966";
+            return false;
+        }
+        
+        // Buat URL WhatsApp
+        const waUrl = `https://wa.me/${TARGET_PHONE}?text=${messageText}`;
+        responseMsgDiv.innerHTML = "⏳ Mengarahkan ke WhatsApp... Silakan kirim pesan untuk konfirmasi pendaftaran.";
+        responseMsgDiv.style.color = "#FADB67";
+        
+        setTimeout(() => {
+            window.open(waUrl, '_blank');
+            responseMsgDiv.innerHTML = "✅ Pendaftaran berhasil dikirim! WhatsApp telah terbuka. Kirim pesan untuk menyelesaikan pendaftaran.";
+            responseMsgDiv.style.color = "#A5F0B0";
+        }, 400);
+        
+        return true;
+    }
+    
+    // Event listener tombol konfirmasi kirim
+    confirmSendBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        sendToWhatsApp();
+    });
+    
+    // Mencegah submit form jika tertekan enter
+    const registrationForm = document.getElementById('registrationForm');
+    if(registrationForm) {
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendToWhatsApp();
+        });
+    }
+    
+    // Notifikasi jika nomor belum diganti (hanya peringatan kecil)
+    if(TARGET_PHONE === "6281234567890") {
+        console.warn("⚠️ PERINGATAN: Ganti TARGET_PHONE dengan nomor WhatsApp pribadi Anda agar data pendaftaran masuk ke nomor Anda.");
+        const toastStyle = document.createElement('div');
+        toastStyle.innerText = "📲 Ganti nomor WA di kode (TARGET_PHONE)";
+        toastStyle.style.position = 'fixed';
+        toastStyle.style.bottom = '15px';
+        toastStyle.style.left = '15px';
+        toastStyle.style.backgroundColor = '#ff9f4a';
+        toastStyle.style.color = '#1e1a2f';
+        toastStyle.style.fontSize = '12px';
+        toastStyle.style.padding = '6px 14px';
+        toastStyle.style.borderRadius = '40px';
+        toastStyle.style.fontWeight = 'bold';
+        toastStyle.style.zIndex = '999';
+        toastStyle.style.boxShadow = '0 2px 8px black';
+        toastStyle.style.backdropFilter = 'blur(4px)';
+        document.body.appendChild(toastStyle);
+        setTimeout(() => toastStyle.remove(), 7000);
+    }
+    
+    const teamImg = document.getElementById('teamPhotoImg');
+    if(teamImg) {
+        teamImg.alt = "Foto Bersama Tim Elite Cees - Ikyw, Dimz, Azoya, Lamzz, Argaa dalam format landscape";
+    }
+    
+    // ========== TAMBAHAN LOADING HILANG SETELAH SEMUA KONTEN SIAP ==========
+    window.addEventListener('load', function() {
+        const loadingEl = document.getElementById('loadingScreen');
+        if(loadingEl) {
+            setTimeout(() => {
+                loadingEl.style.opacity = '0';
+                setTimeout(() => {
+                    loadingEl.style.visibility = 'hidden';
+                    loadingEl.style.display = 'none';
+                }, 500);
+            }, 800); // biar efek loading terlihat smooth
+        }
+    });
+    
+    // Fallback jika gambar lambat: setidaknya loading tetap hilang
+    setTimeout(() => {
+        const loadingEl = document.getElementById('loadingScreen');
+        if(loadingEl && loadingEl.style.display !== 'none') {
+            loadingEl.style.opacity = '0';
+            setTimeout(() => {
+                if(loadingEl) loadingEl.style.display = 'none';
+            }, 400);
+        }
+    }, 2500);
+</script>
+</body>
+</html>
